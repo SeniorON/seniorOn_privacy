@@ -1,6 +1,6 @@
 const stateKey = 'senioron-kakao-withdrawal-state'
 
-export const kakaoRedirectUri = import.meta.env.VITE_KAKAO_REDIRECT_URI || `${window.location.origin}/`
+export const kakaoRedirectUri = import.meta.env.VITE_KAKAO_REDIRECT_URI || new URL(import.meta.env.BASE_URL, window.location.origin).href
 
 export function startKakaoLogin() {
   const clientId = import.meta.env.VITE_KAKAO_REST_API_KEY?.trim()
@@ -29,6 +29,7 @@ export function consumeKakaoCallback(): string | null {
   url.searchParams.delete('state')
   url.searchParams.delete('error')
   url.searchParams.delete('error_description')
+  url.searchParams.set('page', 'account')
   window.history.replaceState(window.history.state, '', url)
 
   if (!expectedState || returnedState !== expectedState) {

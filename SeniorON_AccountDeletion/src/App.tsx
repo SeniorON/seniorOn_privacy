@@ -9,7 +9,11 @@ import { TransferPage } from './pages/TransferPage'
 import { googleIdToken, googleLoginError } from './firebase'
 import { consumeKakaoCallback, startKakaoLogin } from './kakao'
 import { GoogleLogo } from './components/GoogleLogo'
+import { HomePage } from './pages/HomePage'
+import { SiteFooter } from './components/SiteFooter'
+import { assetUrl, currentPage } from './site'
 import './App.css'
+import './official.css'
 import policyDocument from '../../index.html?raw'
 
 function LoginPage({ onLogin, onGoogleLogin, onKakaoLogin, busy, serverError }: { onLogin: (id: string, password: string) => void; onGoogleLogin: () => void; onKakaoLogin: () => void; busy: boolean; serverError: string }) {
@@ -51,10 +55,10 @@ function LoginPage({ onLogin, onGoogleLogin, onKakaoLogin, busy, serverError }: 
           <label className="sr-only" htmlFor="password">비밀번호</label>
           <input id="password" name="password" type={passwordVisible ? 'text' : 'password'} autoComplete="current-password" placeholder="비밀번호" value={password} aria-invalid={invalidFields.password || undefined} aria-describedby={loginError ? 'login-error' : undefined} onChange={event => { setPassword(event.target.value); clearLoginError() }} />
           <button type="button" className="password-toggle" aria-label={passwordVisible ? '비밀번호 숨기기' : '비밀번호 보기'} aria-pressed={passwordVisible} onMouseDown={event => { if (event.button === 0) event.preventDefault() }} onClick={() => setPasswordVisible(value => !value)}>
-            <img src={passwordVisible ? '/assets/auth-imgIconEye.svg' : '/assets/auth-eye.svg'} alt="" />
+            <img src={assetUrl(passwordVisible ? 'auth-imgIconEye.svg' : 'auth-eye.svg')} alt="" />
           </button>
         </div>
-        {(loginError || serverError) && <p id="login-error" className="auth-field-error" role="alert"><img src="/assets/auth-error.svg" alt="" />{loginError || serverError}</p>}
+        {(loginError || serverError) && <p id="login-error" className="auth-field-error" role="alert"><img src={assetUrl('auth-error.svg')} alt="" />{loginError || serverError}</p>}
         <button className="login-button ds-body-xs-medium" type="submit" disabled={busy}>{busy ? '로그인 중...' : '로그인'}</button>
       </form>
       <div className="social-divider ds-caption-m-medium"><span>SNS 계정으로 로그인</span></div>
@@ -192,14 +196,21 @@ function AccountDeletionApp() {
       screen === 'confirmation' ? <ConfirmationPage accountId={account?.loginId ?? '미리보기 계정'} onDelete={handleDelete} onCancel={reset} busy={busy} error={error} /> :
       <LoginPage onLogin={handleLogin} onGoogleLogin={handleGoogleLogin} onKakaoLogin={handleKakaoLogin} busy={busy} serverError={error} />}
     {screen !== 'complete' && <InformationFooter />}
+    <SiteFooter />
   </div>
 }
 
 export default function App() {
-  if (new URLSearchParams(window.location.search).get('page') !== 'privacy') return <AccountDeletionApp />
+  const page = currentPage()
+  useEffect(() => {
+    document.title = page === 'home' ? '시니어On | 떨어져 있어도, 돌봄은 가까이.' : page === 'privacy' ? '시니어On | 개인정보처리방침' : '시니어On | 계정 및 데이터 삭제'
+  }, [page])
+  if (page === 'account') return <AccountDeletionApp />
+  if (page === 'home') return <HomePage />
   // Use the same repository-owned document as the public static privacy page.
   const article = new DOMParser().parseFromString(policyDocument, 'text/html').querySelector('article.policy')!
-  return <div className="site-shell"><SiteHeader privacy />
+  return <div className="site-shell"><SiteHeader page="privacy" />
     <main className="privacy-document" dangerouslySetInnerHTML={{ __html: article.innerHTML }} />
+    <SiteFooter />
   </div>
 }

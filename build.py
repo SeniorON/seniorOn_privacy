@@ -21,14 +21,14 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SeniorON 개인정보처리방침">
-  <title>SeniorON 개인정보처리방침</title>
+  <meta name="description" content="시니어On 개인정보처리방침">
+  <title>시니어On 개인정보처리방침</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="inner">
-      <a class="brand" href="index.html">SeniorON</a>
+      <a class="brand" href="index.html">시니어On</a>
       <nav class="nav" aria-label="주요 문서">
         <a href="index.html" aria-current="page">개인정보처리방침</a>
         <a href="account-deletion.html">계정 삭제</a>
@@ -44,7 +44,7 @@ TEMPLATE = """<!DOCTYPE html>
 
   <footer class="site-footer">
     <div class="box">
-      <span>© 2026 SeniorON. All rights reserved.</span>
+      <span>© 2026 시니어On. All rights reserved.</span>
       <span>문의: <a href="mailto:senioron.official@gmail.com">senioron.official@gmail.com</a></span>
     </div>
   </footer>
